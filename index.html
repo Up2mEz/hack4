@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuietTrip Thailand | AI Travel Agent for Secondary Cities</title>
+    <meta
+      name="description"
+      content="Find quieter Thai destinations, understand crowd levels, and get an AI travel plan built for international visitors."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand">
+            <span class="brand-mark">QT</span>
+            <div>
+              <p>QuietTrip Thailand</p>
+              <span>AI helper for smarter, less crowded travel</span>
+            </div>
+          </div>
+          <a class="ghost-link" href="#explore">Explore secondary cities</a>
+        </nav>
+
+        <div class="hero-grid">
+          <section class="hero-copy">
+            <div class="eyebrow">Prototype MVP for international tourists</div>
+            <h1>Discover quieter Thai destinations before the crowds do.</h1>
+            <p class="hero-text">
+              Ask where to go, check if a destination will feel busy in a given month,
+              and get an AI-style backup plan with transport, activities, schedule,
+              and budget.
+            </p>
+            <div class="hero-badges">
+              <span>Secondary cities first</span>
+              <span>English-first UX</span>
+              <span>Free model ready</span>
+            </div>
+          </section>
+
+          <section id="planner-panel" class="search-panel">
+            <div class="panel-heading">
+              <h2>Plan my trip</h2>
+              <p>Simple enough for a first-time visitor to Thailand.</p>
+            </div>
+            <p class="helper-text">
+              Pick a city, month, and travel style. The app estimates crowd levels, then
+              suggests a calmer backup city with transport, cost, and a simple 2-day plan.
+            </p>
+
+            <form id="planner-form" class="planner-form">
+              <label>
+                Destination
+                <select id="destination" name="destination" required></select>
+              </label>
+
+              <label>
+                Travel month
+                <select id="month" name="month" required></select>
+              </label>
+
+              <label>
+                Travel style
+                <select id="style" name="style" required>
+                  <option value="culture">Culture & local life</option>
+                  <option value="nature">Nature & scenery</option>
+                  <option value="food">Food & cafe hopping</option>
+                  <option value="slow">Slow travel & relaxation</option>
+                </select>
+              </label>
+
+              <label>
+                Starting city
+                <input
+                  id="origin"
+                  name="origin"
+                  type="text"
+                  placeholder="Bangkok"
+                  value="Bangkok"
+                />
+              </label>
+
+              <label>
+                Budget level
+                <select id="budget" name="budget" required>
+                  <option value="budget">Budget</option>
+                  <option value="mid" selected>Mid-range</option>
+                  <option value="comfort">Comfort</option>
+                </select>
+              </label>
+
+              <button id="submit-button" type="submit" class="primary-button">
+                Check crowd level
+              </button>
+            </form>
+
+            <p id="form-status" class="form-status" aria-live="polite">
+              Loading destinations...
+            </p>
+
+            <div class="quick-prompts">
+              <button type="button" class="prompt-chip" data-city="Nan" data-month="11" data-style="culture">
+                Is Nan crowded in November?
+              </button>
+              <button type="button" class="prompt-chip" data-city="Trat" data-month="6" data-style="slow">
+                Quiet beach alternative in June
+              </button>
+              <button type="button" class="prompt-chip" data-city="Loei" data-month="12" data-style="nature">
+                Scenic winter trip in Loei
+              </button>
+            </div>
+            <p class="panel-note">
+              Built for foreign travelers who want quieter alternatives beyond Thailand's busiest hotspots.
+            </p>
+          </section>
+        </div>
+      </header>
+
+      <main>
+        <section id="result" class="result-section hidden" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Trip insight</p>
+              <h2>Your travel recommendation</h2>
+            </div>
+            <div id="loading-indicator" class="loading-indicator hidden">
+              Thinking like a local guide...
+            </div>
+          </div>
+
+          <div id="result-grid" class="result-grid"></div>
+        </section>
+
+        <section class="how-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">How it works</p>
+              <h2>Fast enough for a live demo, clear enough for first-time visitors</h2>
+            </div>
+          </div>
+          <div class="how-grid">
+            <article class="how-card">
+              <h3>1. Check crowd level</h3>
+              <p>
+                The app estimates whether a place will feel quiet, moderate, or busy based
+                on seasonal patterns and destination popularity.
+              </p>
+            </article>
+            <article class="how-card">
+              <h3>2. Find a calmer match</h3>
+              <p>
+                If a destination looks busy, the app recommends a quieter city with a similar
+                mood instead of making you start your planning from zero.
+              </p>
+            </article>
+            <article class="how-card">
+              <h3>3. Turn it into a trip</h3>
+              <p>
+                Each result includes transport hints, top activities, a short itinerary, and a
+                rough cost range for a lightweight planning experience.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="explore" class="explore-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Handpicked destinations</p>
+              <h2>Friendly starting points for foreign travelers</h2>
+            </div>
+            <p class="section-copy">
+              These secondary cities are easier to market in an MVP because each offers
+              a distinct mood: mountains, heritage towns, riverside culture, or quiet coastlines.
+            </p>
+          </div>
+
+          <div id="city-grid" class="city-grid"></div>
+        </section>
+      </main>
+
+      <footer class="footer-note">
+        <p>
+          QuietTrip Thailand is a prototype for the next demo. Crowd levels are directional
+          estimates designed to help travelers make smarter first-pass decisions.
+        </p>
+      </footer>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
